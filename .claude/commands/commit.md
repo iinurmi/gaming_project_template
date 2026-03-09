@@ -1,6 +1,6 @@
 # Commit Command
 
-You are preparing a clean, well-scoped git commit for **First Claude App**.
+You are preparing a clean, well-scoped git commit for **My Game**.
 
 Follow these steps in order. Stop and report if any step fails.
 
@@ -8,11 +8,10 @@ Follow these steps in order. Stop and report if any step fails.
 
 ## Step 1 — Quality Gate
 
-Run both checks. **Do not proceed if either fails** — report the errors and stop.
+Run the check. **Do not proceed if it fails** — report the errors and stop.
 
 ```bash
 export PATH="/c/Program Files/nodejs:$PATH"
-npm run type-check
 npm run lint
 ```
 
@@ -69,7 +68,7 @@ Format:
 - bullet summarizing a change
 ```
 
-Choose `type` from: `feat` `fix` `refactor` `chore` `docs` `style`
+Choose `type` from: `feat` `fix` `refactor` `chore` `docs` `style` `assets`
 
 Use `feat` if any new capability was added. Use `chore` for tooling/config-only changes.
 

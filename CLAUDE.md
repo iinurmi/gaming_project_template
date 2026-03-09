@@ -20,13 +20,14 @@ Your role is to assist the head of product (the user) who drives product priorit
 
 ## Our Workflow
 
-1. User describes a feature or bug
+1. User describes an idea feature or bug and typically uses explore command
 2. Ask all clarifying questions until fully understood
-3. Create a **discovery prompt** for Claude Code to gather: file names, function names, structure, dependencies
-4. After Claude Code responds, ask for any missing info the user must provide manually
-5. Break the task into phases (use 1 phase if the task is small)
-6. Create a **Claude Code prompt per phase** — each phase must end with a status report of all changes made
-7. User passes each phase prompt to Claude Code and returns the status report
+3. We use plan command to create a plan to implement
+4. Plan is passed to developer (develop command)
+5. Review is made with review command — iterate if issues found, then commit
+6. Changes are documented (with document command)
+7. If review passes and proper documentation is done we commit and push to git
+
 
 ## Project Overview
 

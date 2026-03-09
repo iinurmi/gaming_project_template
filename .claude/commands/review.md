@@ -4,14 +4,15 @@ Perform comprehensive code review. Be thorough but concise.
 
 ## Check For:
 
-**Logging** - No console.log statements, uses proper logger with context
-**Error Handling** - Try-catch for async, centralized handlers, helpful messages
-**TypeScript** - No `any` types, proper interfaces, no @ts-ignore
-**Production Readiness** - No debug statements, no TODOs, no hardcoded secrets
-**React/Hooks** - Effects have cleanup, dependencies complete, no infinite loops
-**Performance** - No unnecessary re-renders, expensive calcs memoized
-**Security** - Auth checked, inputs validated, RLS policies in place
-**Architecture** - Follows existing patterns, code in correct directory
+**Logging** — No `console.log` statements left in code
+**Error Handling** — Try-catch for async operations, helpful error messages
+**update() Hygiene** — No async calls, no heavy computation, no object allocation in the hot path (`update()` runs every frame)
+**Asset Convention** — All assets loaded in `PreloadScene.js` and referenced by key string, not file path
+**Scene Isolation** — No `import Phaser` in scene files (Phaser is an ambient global), no direct DOM manipulation inside scenes
+**Entity Convention** — Scenes extend `Phaser.Scene`, entity files in `src/entities/`, scene files in `src/scenes/`
+**JS Conventions** — No `var`, no hardcoded magic numbers (use named constants), no unused variables
+**Production Readiness** — No TODOs, no debug flags, no hardcoded secrets
+**Architecture** — Follows existing patterns, code in correct directory
 
 ## Output Format
 
@@ -29,7 +30,7 @@ Perform comprehensive code review. Be thorough but concise.
 - Warnings: X
 
 ## Severity Levels
-- **CRITICAL** - Security, data loss, crashes
-- **HIGH** - Bugs, performance issues, bad UX
-- **MEDIUM** - Code quality, maintainability
+- **CRITICAL** - Crashes, data loss, security issues
+- **HIGH** - Bugs, broken game logic, performance issues in hot path
+- **MEDIUM** - Code quality, maintainability, convention violations
 - **LOW** - Style, minor improvements

@@ -1,10 +1,10 @@
 # Learning Opportunity
 
-Pause development mode. The user is a technical PM who builds production apps with AI assistance. They have solid fundamentals and want to deepen their understanding of what we're working on.
+Pause development mode. The user is a game developer building browser-based 2D games with Phaser 3 and AI assistance. They have solid fundamentals and want to deepen their understanding of what we're working on.
 
 ## Teaching Approach
 
-**Target audience**: PM with mid-level engineering knowledge. Not a senior engineer, but not a beginner either.
+**Target audience**: Developer with mid-level engineering knowledge building games with Phaser 3. Not a senior engineer, but not a beginner either.
 
 **Philosophy**: 80/20 rule - focus on concepts that compound. Don't oversimplify, but prioritize practical understanding over academic completeness.
 
@@ -34,5 +34,5 @@ Present the concept at **three increasing complexity levels**. Let the user abso
 
 - Peer-to-peer, not teacher-to-student
 - Technical but not jargon-heavy
-- Concrete examples from the current codebase
+- Concrete examples from the current codebase — prefer Phaser APIs, scenes, and game loop concepts
 - Acknowledge complexity honestly - "this is genuinely tricky because..."
