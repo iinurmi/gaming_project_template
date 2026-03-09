@@ -52,8 +52,6 @@ Then show the final staged list:
 git diff --cached --stat
 ```
 
-Confirm with user: "Stage looks correct? (yes/no)"
-
 ---
 
 ## Step 4 — Propose Commit Message
@@ -91,7 +89,7 @@ Confirm: "✅ Committed. SHA: [short hash]"
 
 ## Step 6 — Push (Optional)
 
-Ask: "Push to remote now? (yes/no)"
+Confirm: "Push to remote now? (yes/no)"
 
 - **yes**: run `git push` and report the result.
 - **no**: remind the user to push when ready: `git push origin <branch>`.
