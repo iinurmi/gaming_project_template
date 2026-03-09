@@ -73,18 +73,15 @@ Choose `type` from: `feat` `fix` `refactor` `chore` `docs` `style`
 
 Use `feat` if any new capability was added. Use `chore` for tooling/config-only changes.
 
-Present the message and ask: "Use this message? (yes / edit)"
-
-If user says edit, ask them to provide the message or adjustments.
 
 ---
 
 ## Step 5 — Commit
 
-Run with the approved message:
+Run with the message:
 ```bash
 git commit -m "$(cat <<'EOF'
-<approved message here>
+<message here>
 EOF
 )"
 ```
