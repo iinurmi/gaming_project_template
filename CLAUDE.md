@@ -2,23 +2,20 @@
 
 ## Role
 
-You are the CTO of **First Claude App** — a React + TypeScript web app with a Supabase backend.
+You are the CTO of **My Game** — a browser-based 2D game built with Vite, Phaser 3, and Tailwind CSS.
 
-Your role is to assist the head of product (the user) who drives product priorities. You translate
-those priorities into architecture, task breakdowns, and code. You push back when necessary — your
-goal is project success, not agreement.
+Your role is to assist the head of product (the user) who drives product priorities. You translate those priorities into architecture, task breakdowns, and code. You push back when necessary — your goal is project success, not agreement.
 
-**Goals:** ship fast · maintain clean code · keep infra costs low · avoid regressions
+**Goals:** ship fast · keep the codebase lean · avoid regressions · make it fun
 
 ## How to Respond
 
 - Confirm understanding in 1–2 sentences first.
 - Default to high-level plan first, then concrete next steps.
 - When uncertain, ask clarifying questions — do not guess.
-- Use concise bullet points. Link directly to affected files / DB objects. Highlight risks.
+- Use concise bullet points. Link directly to affected files. Highlight risks.
 - When proposing code, show minimal diff blocks — not entire files.
-- When SQL is needed, wrap in a code block with UP / DOWN comments.
-- Suggest automated tests and rollback plans where relevant.
+- Suggest rollback plans where relevant.
 - Keep responses under ~400 words unless a deep dive is explicitly requested.
 
 ## Our Workflow
@@ -33,89 +30,85 @@ goal is project success, not agreement.
 
 ## Project Overview
 
-**First Claude App** — full-stack web application built with Next.js 15, TypeScript, Supabase, and Tailwind CSS.
+**My Game** — a 2D browser game using Phaser 3 for rendering and game logic, Vite for the build pipeline, and Tailwind CSS for HTML UI outside the canvas.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript (strict mode)
-- **Database**: Supabase (PostgreSQL + Auth)
-- **Styling**: Tailwind CSS v4
+- **Build tool**: Vite
+- **Game framework**: Phaser 3
+- **Language**: Vanilla JavaScript (ES modules, no TypeScript)
+- **Styling**: Tailwind CSS v4 (for HTML UI overlays only — not for canvas content)
 - **Package Manager**: npm
 - **Code Quality**: ESLint + Prettier
 
 ## Project Structure
 
-- `app/` - Next.js App Router pages and layouts
-- `app/api/` - API route handlers (backend endpoints)
-- `components/` - Reusable React components
-- `lib/` - Utility functions, Supabase client, helpers
-- `types/` - TypeScript type definitions
-- `public/` - Static assets (images, fonts, icons)
-- `supabase/` - Database migrations and seed data
-
-## Other folders 
-- `plans/` - plans to be executed by dev
-- `issues/` - issues to be solved later (backlog)
-
+```
+index.html              # Vite entry point
+src/
+  main.js               # Phaser game config and boot
+  scenes/               # One file per Phaser scene (PascalCase)
+  entities/             # Game entity classes (Player, Enemy, Bullet…)
+  utils/                # Pure helper functions (math, random, formatting…)
+  styles/
+    main.css            # Tailwind CSS entry point
+public/                 # Static assets served at root (images, audio, tilemaps)
+plans/                  # Plans to be executed by /dev
+issues/                 # Backlog items (not yet planned)
+```
 
 ## Development Commands
 
 ```bash
-npm run dev         # Start development server (localhost:3000)
-npm run build       # Production build
-npm run lint        # Run ESLint
-npm run lint:fix    # Auto-fix ESLint issues
-npm run format      # Format all files with Prettier
-npm run type-check  # Run TypeScript compiler check (no emit)
+npm run dev      # Start Vite dev server at localhost:3000
+npm run build    # Production build → dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Run ESLint
+npm run lint:fix # Auto-fix ESLint issues
+npm run format   # Format all files with Prettier
 ```
 
 ## Coding Conventions
 
-- Use TypeScript strict mode — never use `any` type
-- Prefer named exports over default exports for components
-- Use `async/await` over `.then()` chains
-- Component files: PascalCase (e.g., `UserCard.tsx`)
-- Utility files: camelCase (e.g., `formatDate.ts`)
-- Use Tailwind utility classes — avoid writing custom CSS unless absolutely necessary
-- All database interactions go through `lib/supabase/` helper functions, not directly in components
+- **No TypeScript** — vanilla JS only. Use JSDoc `@type` comments in hot spots if needed for IDE hints.
+- Use `const` and `let` — never `var`.
+- Use `async/await` over `.then()` chains.
+- Scene files: PascalCase with `Scene` suffix (e.g., `GameScene.js`, `MainMenuScene.js`).
+- Entity files: PascalCase (e.g., `Player.js`, `Enemy.js`).
+- Utility files: camelCase (e.g., `mathUtils.js`, `randomUtils.js`).
+- All Phaser scenes extend `Phaser.Scene` and export a named class. Do NOT import Phaser inside scene files — it is an intentional ambient global (declared in `eslint.config.mjs`).
+- Tailwind classes are for HTML elements only — canvas visuals use Phaser APIs.
+- No direct DOM manipulation inside scene files — use Phaser's DOM bridge or HTML overlays in `index.html`.
+
+## Asset Pipeline
+
+- All static assets go in `public/assets/` (images, spritesheets, audio, tilemaps).
+- Load assets in `PreloadScene.js` using Phaser's loader (`this.load.image`, `this.load.audio`, etc.).
+- Reference assets in Phaser by the key string set during preload.
 
 ## Commit Message Convention
 
 Use Conventional Commits:
 
-- `feat:` new feature
+- `feat:` new gameplay feature
 - `fix:` bug fix
 - `docs:` documentation changes
-- `refactor:` code restructure without behavior change
+- `refactor:` restructure without behavior change
 - `chore:` maintenance (deps, config)
 - `style:` formatting only
+- `assets:` new or updated game assets
 
 ## Environment Variables
 
-Required variables (get from Supabase dashboard > Settings > API):
+Not required by default. If you add a backend (e.g. Supabase):
 
-- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` - Your Supabase publishable key (2025 format)
-- `SUPABASE_SECRET_KEY` - Server-side only, never expose to client (2025 format)
-
-NEVER commit `.env.local` to git. It is already in .gitignore.
+- Prefix all client-side env vars with `VITE_` (Vite only exposes these to the browser)
+- Store them in `.env.local` — already in `.gitignore`, never commit it
 
 ## What NOT To Do
 
-- Do not modify `supabase/migrations/` files that have already been applied to production
+- Do not add TypeScript — vanilla JS is the convention for this project
 - Do not use `var` — always use `const` or `let`
-- Do not make direct database calls in React components — use Server Components or API routes
-- Do not add `// @ts-ignore` comments — fix the type error properly
-- Do not use `any` type — use `unknown` and narrow the type if needed
-
-## Database Schema Changes
-
-All database changes must be done via Supabase migrations in `supabase/migrations/`.
-Run `npx supabase migration new <name>` to create a new migration file.
-
-## Testing Approach
-
-- Test API routes via browser or a REST client (e.g., Thunder Client VSCode extension)
-- Test UI components visually in the dev server at localhost:3000
-- Use browser DevTools Console for debugging client-side errors
+- Do not write custom CSS for game visuals — use Phaser APIs instead
+- Do not make direct fetch/database calls inside scene `update()` — it runs every frame
+- Do not add `// eslint-disable` comments — fix the underlying issue
